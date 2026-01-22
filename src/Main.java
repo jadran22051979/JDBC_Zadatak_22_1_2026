@@ -141,7 +141,7 @@ public class Main {
         try {
             Connection con = dataSource.getConnection();
             Statement stmt = con.createStatement();
-
+            //Koristimo executeUpdate jer je DELETE koji vraća broj zahvaćenih redaka
             int rowsAffected = stmt.executeUpdate(sql);
 
             if (rowsAffected > 0) {
@@ -165,6 +165,7 @@ public class Main {
         try {
             Connection con = dataSource.getConnection();
             Statement stmt = con.createStatement();
+            //Koristimo executeQuery koji vraća ResultSet
             ResultSet rs = stmt.executeQuery(sql);
 
             System.out.println("\n--- Popis Država sortiranih po NAZIVU ---");
